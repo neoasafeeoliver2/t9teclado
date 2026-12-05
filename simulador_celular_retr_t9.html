@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Celular Clássico T9 - Boa Sorte Joeny</title>
+    <style>
+        /* Reset e Base Minimalista */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        /* Carcaça do Aparelho Estilo Clássico */
+        .phone-chassis {
+            width: 100%;
+            max-width: 336px;
+            background: linear-gradient(155deg, #2b3d5c 0%, #1b283f 58%, #101827 100%);
+            border: 3px solid #3c527a;
+            border-radius: 48px 48px 60px 60px;
+            padding: 20px 20px 24px 20px;
+            box-shadow:
+                0 28px 55px -12px rgba(15, 23, 42, 0.42),
+                0 10px 20px -8px rgba(15, 23, 42, 0.25),
+                inset 0 3px 6px rgba(255, 255, 255, 0.35),
+                inset 0 -8px 18px rgba(0, 0, 0, 0.55);
+            position: relative;
+        }
+
+        /* Saída de Áudio Superior e Emblema "BOA SORTE JOENY" */
+        .top-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .earpiece {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 4px 10px;
+            background: rgba(10, 15, 26, 0.45);
+            border-radius: 999px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .earpiece span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #090d16;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .brand-badge {
+            background: linear-gradient(180deg, #162136 0%, #0d1422 100%);
+            border: 1.5px solid #4c648f;
+            border-radius: 6px;
+            padding: 4px 12px;
+            box-shadow:
+                inset 0 1px 2px rgba(0, 0, 0, 0.8),
+                0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+
+        .brand-badge span {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+        }
+
+        /* Moldura Prateada ao Redor do LCD e Teclas de Navegação */
+        .faceplate-bezel {
+            background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 52%, #94a3b8 100%);
+            border-radius: 34px 34px 28px 28px;
+            padding: 14px;
+            margin-bottom: 18px;
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.9),
+                0 5px 10px rgba(0, 0, 0, 0.38);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Tela LCD Monocromática Verde Retrô Autêntica */
+        .lcd-frame {
+            background: #1e293b;
+            padding: 5px;
+            border-radius: 14px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+        }
+
+        .lcd-screen {
+            width: 100%;
+            height: 174px;
+            border-radius: 10px;
+            background-color: #9bbc0f;
+            background-image:
+                linear-gradient(rgba(26, 38, 5, 0.065) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 38, 5, 0.065) 1px, transparent 1px),
+                radial-gradient(circle at center, #a7c914 0%, #8bac0f 100%);
+            background-size: 3px 3px, 3px 3px, 100% 100%;
+            box-shadow:
+                inset 0 4px 10px rgba(26, 38, 5, 0.32),
+                inset 0 0 2px rgba(26, 38, 5, 0.45);
+            color: #1a2605;
+            font-family: "Courier New", Courier, monospace;
+            padding: 7px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: filter 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Luz de Fundo Brilhante Ligada vs Desligada */
+        .lcd-screen.backlight-on {
+            filter: brightness(1.06) contrast(1.04);
+            box-shadow:
+                inset 0 3px 8px rgba(26, 38, 5, 0.25),
+                0 0 14px rgba(155, 188, 15, 0.55);
+        }
+
+        .lcd-screen.backlight-off {
+            background-color: #7d9619;
+            filter: brightness(0.76) contrast(0.92);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Barra Superior do LCD */
+        .lcd-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid rgba(26, 38, 5, 0.28);
+            padding-bottom: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .status-center {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .t9-badge {
+            background-color: #1a2605;
+            color: #9bbc0f;
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Área Principal de Texto no LCD */
+        .lcd-text-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 6px 2px;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.24;
+            word-break: break-word;
+            white-space: pre-wrap;
+            letter-spacing: 0.02em;
+        }
+
+        .lcd-text-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        .lcd-text-area::-webkit-scrollbar-track {
+            background: rgba(26, 38, 5, 0.08);
+        }
+        .lcd-text-area::-webkit-scrollbar-thumb {
+            background: rgba(26, 38, 5, 0.45);
+            border-radius: 2px;
+        }
+
+        .pending-highlight {
+            background-color: #1a2605;
+            color: #9bbc0f;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        @keyframes lcdBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .lcd-cursor {
+            display: inline-block;
+            font-weight: 900;
+            animation: lcdBlink 0.9s infinite;
+        }
+
+        /* Faixa Sutil de Sugestões / Pré-visualização de Tecla */
+        .lcd-hint-bar {
+            min-height: 17px;
+            border-top: 1px solid rgba(26, 38, 5, 0.22);
+            padding-top: 2px;
+            font-size: 10.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .hint-left {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Barra Inferior de Softkeys no LCD */
+        .lcd-softkeys-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 2px;
+            font-size: 11.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* Overlay Temporário de Feedback no LCD */
+        .lcd-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(155, 188, 15, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1.3;
+            z-index: 10;
+        }
+
+        /* Botões Tátes Clássicos */
+        .key-btn {
+            border: 1px solid #cbd5e1;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 72%, #cbd5e1 100%);
+            box-shadow:
+                0 4px 0 #64748b,
+                0 6px 9px rgba(0, 0, 0, 0.32),
+                inset 0 1px 1px rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key-btn:active,
+        .key-btn.is-pressed {
+            transform: translateY(3px);
+            box-shadow:
+                0 1px 0 #64748b,
+                0 2px 3px rgba(0, 0, 0, 0.35),
+                inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Painel de Navegação Abaixo do LCD */
+        .nav-cluster {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: 1fr 0.72fr 0.85fr 1fr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .softkey-btn {
+            height: 36px;
+            border-radius: 18px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .softkey-left-bar {
+            width: 24px;
+            height: 5px;
+            border-radius: 999px;
+            background: #2563eb;
+        }
+
+        .light-btn {
+            height: 34px;
+            border-radius: 12px;
+            color: #334155;
+        }
+
+        .arrows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .arrow-btn {
+            height: 19px;
+            font-size: 9px;
+            font-weight: 900;
+            color: #1e293b;
+        }
+
+        .arrow-up {
+            border-radius: 11px 11px 4px 4px;
+        }
+
+        .arrow-down {
+            border-radius: 4px 4px 11px 11px;
+        }
+
+        .clear-btn {
+            color: #be123c;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        /* Teclado Numérico 3x4 */
+        .numpad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px 12px;
+            padding: 0 2px;
+        }
+
+        .num-key {
+            height: 46px;
+            border-radius: 16px;
+            flex-direction: column;
+            padding: 3px 4px;
+        }
+
+        .num-main {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .num-sub {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.04em;
+            margin-top: 3px;
+            line-height: 1;
+        }
+
+        /* Microfone na Base */
+        .mic-slot {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mic-slot span {
+            width: 38px;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(9, 13, 22, 0.65);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        @media (max-width: 360px) {
+            .phone-chassis {
+                padding: 16px 14px 20px 14px;
+                border-radius: 40px 40px 50px 50px;
+            }
+            .lcd-screen {
+                height: 160px;
+            }
+            .num-key {
+                height: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="phone-chassis" aria-label="Simulador de Celular Clássico">
+        
+        <!-- Topo do Aparelho com Emblema Personalizado -->
+        <header class="top-header">
+            <div class="earpiece" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="brand-badge">
+                <span>BOA SORTE JOENY</span>
+            </div>
+        </header>
+
+        <!-- Moldura Prateada da Tela e Botões de Controle -->
+        <section class="faceplate-bezel">
+            <div class="lcd-frame">
+                <div id="lcdScreen" class="lcd-screen backlight-on" role="region" aria-live="polite" aria-label="Tela LCD do celular">
+                    
+                    <!-- Barra Superior de Status -->
+                    <div class="lcd-status-bar">
+                        <!-- Ícone SVG de Sinal -->
+                        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-label="Sinal máximo">
+                            <rect x="0" y="9" width="3" height="3" fill="#1a2605"/>
+                            <rect x="5" y="6" width="3" height="6" fill="#1a2605"/>
+                            <rect x="10" y="3" width="3" height="9" fill="#1a2605"/>
+                            <rect x="15" y="0" width="3" height="12" fill="#1a2605"/>
+                        </svg>
+
+                        <!-- Indicador de Modo e Caixa -->
+                        <div class="status-center">
+                            <span id="t9Badge" class="t9-badge hidden">T9</span>
+                            <span id="caseIndicator">Abc</span>
+                        </div>
+
+                        <!-- Ícone SVG de Bateria -->
+                        <svg width="20" height="11" viewBox="0 0 20 11" fill="none" aria-label="Bateria cheia">
+                            <rect x="0.75" y="0.75" width="16.5" height="9.5" rx="1" stroke="#1a2605" stroke-width="1.5"/>
+                            <rect x="3" y="2.75" width="3" height="5.5" fill="#1a2605"/>
+                            <rect x="7.5" y="2.75" width="3" height="5.5" fill="#1a2605"/>
+                            <rect x="12" y="2.75" width="3" height="5.5" fill="#1a2605"/>
+                            <rect x="18" y="3.25" width="2" height="4.5" fill="#1a2605"/>
+                        </svg>
+                    </div>
+
+                    <!-- Área Principal de Texto -->
+                    <div id="lcdTextArea" class="lcd-text-area"><span id="committedText"></span><span id="pendingSpan" class="pending-highlight hidden"></span><span class="lcd-cursor">_</span></div>
+
+                    <!-- Linha Sutil de Sugestões T9 / Mapa da Tecla -->
+                    <div class="lcd-hint-bar">
+                        <span id="hintLeft" class="hint-left">Multi-Tap pronto</span>
+                        <span id="hintRight">0</span>
+                    </div>
+
+                    <!-- Barra Inferior de Softkeys -->
+                    <div class="lcd-softkeys-bar">
+                        <span>Modo</span>
+                        <span>Apagar</span>
+                    </div>
+
+                    <!-- Overlay de Notificação no LCD -->
+                    <div id="lcdOverlay" class="lcd-overlay hidden">
+                        <div id="lcdOverlayText"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões Físicos de Controle Logo Abaixo do LCD -->
+            <div class="nav-cluster">
+                <!-- Softkey Esquerdo: Alterna Modo Multi-Tap / T9 -->
+                <button type="button" id="btnMode" class="key-btn softkey-btn" title="Alternar entre Multi-Tap e T9 Preditivo" aria-label="Modo Multi-Tap ou T9">
+                    <span class="softkey-left-bar"></span>
+                </button>
+
+                <!-- Botão Central: Liga/Desliga Luz de Fundo do LCD -->
+                <button type="button" id="btnBacklight" class="key-btn light-btn" title="Ligar ou desligar luz de fundo do LCD" aria-label="Luz de fundo do LCD">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"/>
+                        <path d="M10 22h4"/>
+                        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+                    </svg>
+                </button>
+
+                <!-- Setas Cima / Baixo -->
+                <div class="arrows-stack">
+                    <button type="button" id="btnUp" class="key-btn arrow-btn arrow-up" title="Sugestão anterior ou rolar acima" aria-label="Seta para cima">▲</button>
+                    <button type="button" id="btnDown" class="key-btn arrow-btn arrow-down" title="Próxima sugestão ou rolar abaixo" aria-label="Seta para baixo">▼</button>
+                </div>
+
+                <!-- Softkey Direito: Apagar (C) -->
+                <button type="button" id="btnClear" class="key-btn softkey-btn clear-btn" title="Apagar caractere (segure para limpar tudo)" aria-label="Apagar">C</button>
+            </div>
+        </section>
+
+        <!-- Teclado Numérico 3x4 Clássico -->
+        <section class="numpad-grid" aria-label="Teclado numérico T9">
+            <button type="button" data-key="1" class="key-btn num-key">
+                <span class="num-main">1</span>
+                <span class="num-sub">.,?!1-@</span>
+            </button>
+
+            <button type="button" data-key="2" class="key-btn num-key">
+                <span class="num-main">2</span>
+                <span class="num-sub">ABC</span>
+            </button>
+
+            <button type="button" data-key="3" class="key-btn num-key">
+                <span class="num-main">3</span>
+                <span class="num-sub">DEF</span>
+            </button>
+
+            <button type="button" data-key="4" class="key-btn num-key">
+                <span class="num-main">4</span>
+                <span class="num-sub">GHI</span>
+            </button>
+
+            <button type="button" data-key="5" class="key-btn num-key">
+                <span class="num-main">5</span>
+                <span class="num-sub">JKL</span>
+            </button>
+
+            <button type="button" data-key="6" class="key-btn num-key">
+                <span class="num-main">6</span>
+                <span class="num-sub">MNO</span>
+            </button>
+
+            <button type="button" data-key="7" class="key-btn num-key">
+                <span class="num-main">7</span>
+                <span class="num-sub">PQRS</span>
+            </button>
+
+            <button type="button" data-key="8" class="key-btn num-key">
+                <span class="num-main">8</span>
+                <span class="num-sub">TUV</span>
+            </button>
+
+            <button type="button" data-key="9" class="key-btn num-key">
+                <span class="num-main">9</span>
+                <span class="num-sub">WXYZ</span>
+            </button>
+
+            <button type="button" data-key="*" class="key-btn num-key">
+                <span class="num-main">*</span>
+                <span class="num-sub">+ SÍMB</span>
+            </button>
+
+            <button type="button" data-key="0" class="key-btn num-key">
+                <span class="num-main">0</span>
+                <span class="num-sub">␣ ESPAÇO</span>
+            </button>
+
+            <button type="button" data-key="#" class="key-btn num-key">
+                <span class="num-main">#</span>
+                <span class="num-sub">⇧ Abc/T9</span>
+            </button>
+        </section>
+
+        <!-- Microfone na Base do Aparelho -->
+        <div class="mic-slot" aria-hidden="true">
+            <span></span>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. MAPA DE CARACTERES MULTI-TAP E DICIONÁRIO T9 EM PORTUGUÊS
+            // =================================================================
+            const KEY_MAP = {
+                "1": [".", ",", "?", "!", "1", "-", "@", "#"],
+                "2": ["a", "b", "c", "2", "á", "à", "â", "ã", "ç"],
+                "3": ["d", "e", "f", "3", "é", "ê"],
+                "4": ["g", "h", "i", "4", "í"],
+                "5": ["j", "k", "l", "5"],
+                "6": ["m", "n", "o", "6", "ó", "ô", "õ"],
+                "7": ["p", "q", "r", "s", "7"],
+                "8": ["t", "u", "v", "8", "ú", "ü"],
+                "9": ["w", "x", "y", "z", "9"],
+                "0": [" ", "0"],
+                "*": ["+", "*", "-", "=", "/", "#", "$", "%", "&", "(", ")", ":", ";", '"']
+            };
+
+            const PT_DICTIONARY = [
+                "a", "o", "e", "é", "de", "do", "da", "dos", "das", "em", "no", "na", "um", "uma",
+                "para", "pra", "com", "sem", "por", "não", "nao", "sim", "oi", "olá", "ola", "ei",
+                "tudo", "bem", "bom", "boa", "dia", "tarde", "noite", "como", "vai", "você", "voce",
+                "vc", "eu", "tu", "ele", "ela", "nós", "nos", "eles", "elas", "meu", "minha", "seu",
+                "sua", "nosso", "nossa", "que", "quem", "onde", "quando", "porque", "mais", "mas",
+                "muito", "pouco", "agora", "hoje", "amanhã", "amanha", "ontem", "sempre", "nunca",
+                "já", "ja", "aqui", "ali", "lá", "la", "casa", "trabalho", "escola", "faculdade",
+                "prova", "estudo", "estudar", "aula", "curso", "rua", "carro", "ônibus", "onibus",
+                "celular", "telefone", "mensagem", "sms", "texto", "palavra", "teclado", "tela",
+                "nokia", "joeny", "sorte", "sucesso", "vitória", "vitoria", "conquista", "sonho",
+                "força", "forca", "fé", "fe", "paz", "alegria", "feliz", "felicidade", "saudade",
+                "saudades", "amor", "amigo", "amiga", "amigos", "família", "familia", "mãe", "mae",
+                "pai", "filho", "filha", "irmão", "irmao", "irmã", "irma", "festa", "almoço",
+                "almoco", "jantar", "café", "cafe", "água", "agua", "brasil", "são", "sao", "paulo",
+                "rio", "janeiro", "maranhão", "maranhao", "luís", "luis", "aniversário", "aniversario",
+                "parabéns", "parabens", "obrigado", "obrigada", "desculpa", "favor", "tchau", "até",
+                "ate", "logo", "beijo", "beijos", "abraço", "abraco", "legal", "show", "top",
+                "beleza", "tranquilo", "certo", "errado", "verdade", "mentira", "tempo", "hora",
+                "horas", "minuto", "segundo", "ano", "mês", "mes", "semana", "dinheiro", "conta",
+                "pagar", "comprar", "vender", "ajuda", "ajudar", "preciso", "quero", "posso", "pode",
+                "vamos", "vou", "estou", "to", "tá", "ta", "está", "esta", "fazer", "feito", "dizer",
+                "falar", "ver", "ouvir", "saber", "pensar", "achar", "gosto", "gostar", "amo", "amar",
+                "viver", "vida", "mundo", "gente", "pessoa", "pessoas", "coisa", "coisas", "lugar",
+                "parte", "vez", "vezes", "lado", "nome", "número", "numero", "deus", "abençoe",
+                "abencoe", "confia", "vai", "dar", "tudo", "certo", "bjs", "abs", "blz", "flw", "vlw"
+            ];
+
+            // Mapeamento reverso: letra -> dígito T9
+            const CHAR_TO_T9_DIGIT = {};
+            Object.keys(KEY_MAP).forEach(function (digit) {
+                if (digit >= "2" && digit <= "9") {
+                    KEY_MAP[digit].forEach(function (ch) {
+                        if (isNaN(Number(ch))) {
+                            CHAR_TO_T9_DIGIT[ch.toLowerCase()] = digit;
+                        }
+                    });
+                }
+            });
+
+            function wordToT9Digits(word) {
+                return word
+                    .toLowerCase()
+                    .split("")
+                    .map(function (c) {
+                        return CHAR_TO_T9_DIGIT[c] || "";
+                    })
+                    .join("");
+            }
+
+            // Índice pré-computado para busca instantânea no T9
+            const T9_INDEX = {};
+            PT_DICTIONARY.forEach(function (word) {
+                const seq = wordToT9Digits(word);
+                if (!seq) return;
+                if (!T9_INDEX[seq]) {
+                    T9_INDEX[seq] = [];
+                }
+                if (T9_INDEX[seq].indexOf(word) === -1) {
+                    T9_INDEX[seq].push(word);
+                }
+            });
+
+            // =================================================================
+            // 2. MOTOR DE ÁUDIO RETRÔ (WEB AUDIO API PROTEGIDA POR TRY/CATCH)
+            // =================================================================
+            const soundEngine = {
+                ctx: null,
+                init: function () {
+                    try {
+                        if (!this.ctx) {
+                            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                            if (AudioCtx) {
+                                this.ctx = new AudioCtx();
+                            }
+                        }
+                        if (this.ctx && this.ctx.state === "suspended") {
+                            this.ctx.resume();
+                        }
+                    } catch (err) {
+                        // Falha silenciosa se áudio não for suportado
+                    }
+                },
+                playBeep: function (key) {
+                    try {
+                        this.init();
+                        if (!this.ctx) return;
+
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+
+                        const freqs = {
+                            "1": 697, "2": 740, "3": 784,
+                            "4": 830, "5": 880, "6": 932,
+                            "7": 987, "8": 1046, "9": 1108,
+                            "*": 620, "0": 659, "#": 1174,
+                            "C": 523, "MODE": 1020, "NAV": 890, "LIGHT": 960
+                        };
+
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(freqs[key] || 840, now);
+
+                        gain.gain.setValueAtTime(0.04, now);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start(now);
+                        osc.stop(now + 0.06);
+                    } catch (err) {
+                        // Proteção contra bloqueio de autoplay
+                    }
+                }
+            };
+
+            // =================================================================
+            // 3. ESTADO DA APLICAÇÃO
+            // =================================================================
+            const state = {
+                text: "",
+                caseModes: ["Abc", "abc", "ABC", "123"],
+                caseIndex: 0,
+                isT9Mode: false,
+                backlightOn: true,
+
+                // Estado Multi-Tap
+                activeKey: null,
+                tapCount: 0,
+                commitTimer: null,
+                MULTI_TAP_DELAY: 900,
+
+                // Estado T9 Preditivo
+                t9Digits: "",
+                t9Candidates: [],
+                t9CandidateIndex: 0,
+
+                // Overlay timer
+                overlayTimer: null
+            };
+
+            // =================================================================
+            // 4. REFERÊNCIAS DO DOM
+            // =================================================================
+            const els = {
+                lcdScreen: document.getElementById("lcdScreen"),
+                lcdTextArea: document.getElementById("lcdTextArea"),
+                committedText: document.getElementById("committedText"),
+                pendingSpan: document.getElementById("pendingSpan"),
+                caseIndicator: document.getElementById("caseIndicator"),
+                t9Badge: document.getElementById("t9Badge"),
+                hintLeft: document.getElementById("hintLeft"),
+                hintRight: document.getElementById("hintRight"),
+                lcdOverlay: document.getElementById("lcdOverlay"),
+                lcdOverlayText: document.getElementById("lcdOverlayText")
+            };
+
+            // =================================================================
+            // 5. FORMATAÇÃO DE CAIXA (Abc, abc, ABC, 123)
+            // =================================================================
+            function getCaseMode() {
+                return state.caseModes[state.caseIndex];
+            }
+
+            function shouldCapitalizeNext() {
+                const mode = getCaseMode();
+                if (mode === "ABC") return true;
+                if (mode === "abc" || mode === "123") return false;
+
+                const trimmed = state.text.replace(/[ \t]+$/, "");
+                if (trimmed.length === 0) return true;
+                const lastChar = trimmed[trimmed.length - 1];
+                return lastChar === "." || lastChar === "!" || lastChar === "?" || lastChar === "\n";
+            }
+
+            function formatChar(ch) {
+                if (ch.length !== 1) return ch;
+                return shouldCapitalizeNext() ? ch.toUpperCase() : ch.toLowerCase();
+            }
+
+            function formatWord(word) {
+                const mode = getCaseMode();
+                if (mode === "ABC") return word.toUpperCase();
+                if (shouldCapitalizeNext() && word.length > 0) {
+                    return word[0].toUpperCase() + word.slice(1).toLowerCase();
+                }
+                return word.toLowerCase();
+            }
+
+            // =================================================================
+            // 6. LÓGICA MULTI-TAP E T9 PREDITIVO
+            // =================================================================
+            function commitMultiTap() {
+                if (state.commitTimer) {
+                    clearTimeout(state.commitTimer);
+                    state.commitTimer = null;
+                }
+                if (state.activeKey !== null) {
+                    const chars = KEY_MAP[state.activeKey];
+                    const chosen = chars[state.tapCount % chars.length];
+                    state.text += formatChar(chosen);
+                    state.activeKey = null;
+                    state.tapCount = 0;
+                }
+            }
+
+            function buildT9Candidates(digits) {
+                if (!digits) return [];
+                const results = [];
+
+                // 1. Correspondências exatas no dicionário
+                if (T9_INDEX[digits]) {
+                    T9_INDEX[digits].forEach(function (w) {
+                        if (results.indexOf(w) === -1) results.push(w);
+                    });
+                }
+
+                // 2. Prefixos no dicionário (corta para o tamanho atual digitado)
+                Object.keys(T9_INDEX).forEach(function (seq) {
+                    if (seq.length > digits.length && seq.indexOf(digits) === 0) {
+                        T9_INDEX[seq].forEach(function (fullWord) {
+                            const prefix = fullWord.slice(0, digits.length);
+                            if (results.indexOf(prefix) === -1) {
+                                results.push(prefix);
+                            }
+                        });
+                    }
+                });
+
+                // 3. Fallback: primeira letra de cada tecla digitada (permite qualquer palavra)
+                const fallback = digits
+                    .split("")
+                    .map(function (d) {
+                        return KEY_MAP[d] ? KEY_MAP[d][0] : d;
+                    })
+                    .join("");
+                if (results.indexOf(fallback) === -1) {
+                    results.push(fallback);
+                }
+
+                return results;
+            }
+
+            function getActiveT9Word() {
+                if (!state.t9Digits) return "";
+                const rawWord = state.t9Candidates[state.t9CandidateIndex] || state.t9Digits;
+                return formatWord(rawWord);
+            }
+
+            function commitT9() {
+                if (state.t9Digits.length > 0) {
+                    state.text += getActiveT9Word();
+                    state.t9Digits = "";
+                    state.t9Candidates = [];
+                    state.t9CandidateIndex = 0;
+                }
+            }
+
+            function cycleCaseMode() {
+                commitMultiTap();
+                commitT9();
+                state.caseIndex = (state.caseIndex + 1) % state.caseModes.length;
+                updateScreen();
+                showOverlay("Modo: " + getCaseMode(), 850);
+            }
+
+            function toggleT9Mode() {
+                commitMultiTap();
+                commitT9();
+                state.isT9Mode = !state.isT9Mode;
+                if (state.isT9Mode && getCaseMode() === "123") {
+                    state.caseIndex = 0;
+                }
+                updateScreen();
+                showOverlay(state.isT9Mode ? "T9 Preditivo\nAtivado" : "Multi-Tap\nAtivado", 1000);
+            }
+
+            function handleKeyPress(key) {
+                soundEngine.playBeep(key);
+                animateKeyPress(key);
+
+                // Tecla '#' com toque curto alterna caixa (Abc -> abc -> ABC -> 123)
+                if (key === "#") {
+                    cycleCaseMode();
+                    return;
+                }
+
+                const currentMode = getCaseMode();
+
+                // Modo numérico '123'
+                if (currentMode === "123") {
+                    commitMultiTap();
+                    commitT9();
+                    if (key >= "0" && key <= "9") {
+                        state.text += key;
+                    } else if (key === "*") {
+                        state.text += "*";
+                    }
+                    updateScreen();
+                    return;
+                }
+
+                // Modo T9 Preditivo ativo
+                if (state.isT9Mode) {
+                    if (key >= "2" && key <= "9") {
+                        commitMultiTap();
+                        state.t9Digits += key;
+                        state.t9Candidates = buildT9Candidates(state.t9Digits);
+                        state.t9CandidateIndex = 0;
+                        updateScreen();
+                        return;
+                    }
+
+                    if (key === "*") {
+                        if (state.t9Digits.length > 0 && state.t9Candidates.length > 1) {
+                            state.t9CandidateIndex = (state.t9CandidateIndex + 1) % state.t9Candidates.length;
+                            updateScreen();
+                        } else {
+                            commitT9();
+                            handleMultiTapKey("*");
+                        }
+                        return;
+                    }
+
+                    if (key === "0") {
+                        if (state.t9Digits.length > 0) {
+                            commitT9();
+                            state.text += " ";
+                            updateScreen();
+                        } else {
+                            handleMultiTapKey("0");
+                        }
+                        return;
+                    }
+
+                    if (key === "1") {
+                        commitT9();
+                        handleMultiTapKey("1");
+                        return;
+                    }
+                }
+
+                // Modo Multi-Tap padrão (ou pontuação no T9)
+                commitT9();
+                handleMultiTapKey(key);
+            }
+
+            function handleMultiTapKey(key) {
+                const chars = KEY_MAP[key];
+                if (!chars) return;
+
+                if (state.activeKey === key) {
+                    state.tapCount = (state.tapCount + 1) % chars.length;
+                } else {
+                    commitMultiTap();
+                    state.activeKey = key;
+                    state.tapCount = 0;
+                }
+
+                if (state.commitTimer) {
+                    clearTimeout(state.commitTimer);
+                }
+                state.commitTimer = setTimeout(function () {
+                    commitMultiTap();
+                    updateScreen();
+                }, state.MULTI_TAP_DELAY);
+
+                updateScreen();
+            }
+
+            function handleBackspace() {
+                soundEngine.playBeep("C");
+
+                // 1. Cancela letra Multi-Tap pendente
+                if (state.activeKey !== null) {
+                    if (state.commitTimer) {
+                        clearTimeout(state.commitTimer);
+                        state.commitTimer = null;
+                    }
+                    state.activeKey = null;
+                    state.tapCount = 0;
+                    updateScreen();
+                    return;
+                }
+
+                // 2. Apaga último dígito da palavra T9 em composição
+                if (state.t9Digits.length > 0) {
+                    state.t9Digits = state.t9Digits.slice(0, -1);
+                    state.t9Candidates = buildT9Candidates(state.t9Digits);
+                    state.t9CandidateIndex = 0;
+                    updateScreen();
+                    return;
+                }
+
+                // 3. Apaga último caractere do texto confirmado
+                if (state.text.length > 0) {
+                    state.text = state.text.slice(0, -1);
+                    updateScreen();
+                }
+            }
+
+            function handleClearAll() {
+                soundEngine.playBeep("C");
+                if (state.commitTimer) {
+                    clearTimeout(state.commitTimer);
+                    state.commitTimer = null;
+                }
+                state.activeKey = null;
+                state.tapCount = 0;
+                state.t9Digits = "";
+                state.t9Candidates = [];
+                state.t9CandidateIndex = 0;
+                state.text = "";
+                updateScreen();
+                showOverlay("Texto apagado", 800);
+            }
+
+            function handleNav(direction) {
+                soundEngine.playBeep("NAV");
+                if (state.t9Digits.length > 0 && state.t9Candidates.length > 1) {
+                    const len = state.t9Candidates.length;
+                    state.t9CandidateIndex = (state.t9CandidateIndex + direction + len) % len;
+                    updateScreen();
+                } else {
+                    els.lcdTextArea.scrollTop += direction * 26;
+                }
+            }
+
+            function toggleBacklight() {
+                soundEngine.playBeep("LIGHT");
+                state.backlightOn = !state.backlightOn;
+                if (state.backlightOn) {
+                    els.lcdScreen.classList.remove("backlight-off");
+                    els.lcdScreen.classList.add("backlight-on");
+                } else {
+                    els.lcdScreen.classList.remove("backlight-on");
+                    els.lcdScreen.classList.add("backlight-off");
+                }
+            }
+
+            // =================================================================
+            // 7. ATUALIZAÇÃO VISUAL DA TELA LCD
+            // =================================================================
+            function updateScreen() {
+                const mode = getCaseMode();
+                els.caseIndicator.textContent = mode;
+
+                if (state.isT9Mode && mode !== "123") {
+                    els.t9Badge.classList.remove("hidden");
+                } else {
+                    els.t9Badge.classList.add("hidden");
+                }
+
+                els.committedText.textContent = state.text;
+
+                let pendingDisplay = "";
+                if (state.activeKey !== null) {
+                    const chars = KEY_MAP[state.activeKey];
+                    const raw = chars[state.tapCount % chars.length];
+                    const formatted = formatChar(raw);
+                    pendingDisplay = formatted === " " ? "␣" : formatted;
+                } else if (state.t9Digits.length > 0) {
+                    pendingDisplay = getActiveT9Word();
+                }
+
+                if (pendingDisplay) {
+                    els.pendingSpan.textContent = pendingDisplay;
+                    els.pendingSpan.classList.remove("hidden");
+                } else {
+                    els.pendingSpan.textContent = "";
+                    els.pendingSpan.classList.add("hidden");
+                }
+
+                // Atualiza barra sutil de dicas/sugestões
+                const totalChars = state.text.length + (pendingDisplay ? pendingDisplay.length : 0);
+                if (state.activeKey !== null) {
+                    const chars = KEY_MAP[state.activeKey].map(function (c) {
+                        return c === " " ? "␣" : formatChar(c);
+                    });
+                    const idx = state.tapCount % chars.length;
+                    els.hintLeft.textContent = chars
+                        .map(function (c, i) {
+                            return i === idx ? "[" + c + "]" : c;
+                        })
+                        .join(" ");
+                    els.hintRight.textContent = (idx + 1) + "/" + chars.length;
+                } else if (state.t9Digits.length > 0) {
+                    const total = state.t9Candidates.length;
+                    els.hintLeft.textContent = total > 1 ? "T9: * ou ▲▼ troca" : "T9: " + state.t9Digits;
+                    els.hintRight.textContent = (state.t9CandidateIndex + 1) + "/" + total;
+                } else {
+                    els.hintLeft.textContent = state.isT9Mode ? "T9 ativo (1 toque/letra)" : "Multi-Tap pronto";
+                    els.hintRight.textContent = totalChars + " car.";
+                }
+
+                els.lcdTextArea.scrollTop = els.lcdTextArea.scrollHeight;
+            }
+
+            function showOverlay(msg, duration) {
+                if (state.overlayTimer) {
+                    clearTimeout(state.overlayTimer);
+                }
+                els.lcdOverlayText.innerHTML = msg.replace(/\n/g, "<br>");
+                els.lcdOverlay.classList.remove("hidden");
+                state.overlayTimer = setTimeout(function () {
+                    els.lcdOverlay.classList.add("hidden");
+                }, duration || 900);
+            }
+
+            function animateKeyPress(key) {
+                const btn = document.querySelector('[data-key="' + key + '"]');
+                if (!btn) return;
+                btn.classList.add("is-pressed");
+                setTimeout(function () {
+                    btn.classList.remove("is-pressed");
+                }, 110);
+            }
+
+            // =================================================================
+            // 8. EVENTOS DE PONTEIRO (SEM DUPLO DISPARO) E TECLADO FÍSICO
+            // =================================================================
+            function bindPressAndHold(element, onShortPress, onLongPress, holdMs) {
+                let timer = null;
+                let longTriggered = false;
+                let isPointerDown = false;
+
+                element.addEventListener("pointerdown", function (e) {
+                    if (e.button !== undefined && e.button !== 0) return;
+                    isPointerDown = true;
+                    longTriggered = false;
+
+                    if (onLongPress) {
+                        timer = setTimeout(function () {
+                            longTriggered = true;
+                            onLongPress();
+                        }, holdMs || 600);
+                    }
+                });
+
+                function release(e) {
+                    if (!isPointerDown) return;
+                    isPointerDown = false;
+                    if (timer) {
+                        clearTimeout(timer);
+                        timer = null;
+                    }
+                    if (!longTriggered && onShortPress) {
+                        onShortPress(e);
+                    }
+                }
+
+                element.addEventListener("pointerup", release);
+                element.addEventListener("pointerleave", function () {
+                    isPointerDown = false;
+                    if (timer) {
+                        clearTimeout(timer);
+                        timer = null;
+                    }
+                });
+                element.addEventListener("pointercancel", function () {
+                    isPointerDown = false;
+                    if (timer) {
+                        clearTimeout(timer);
+                        timer = null;
+                    }
+                });
+            }
+
+            // Configura todas as teclas numéricas (0-9, *, #)
+            document.querySelectorAll("[data-key]").forEach(function (btn) {
+                const key = btn.getAttribute("data-key");
+                if (key === "#") {
+                    bindPressAndHold(
+                        btn,
+                        function () {
+                            handleKeyPress("#");
+                        },
+                        function () {
+                            soundEngine.playBeep("#");
+                            toggleT9Mode();
+                        },
+                        600
+                    );
+                } else {
+                    btn.addEventListener("pointerdown", function (e) {
+                        if (e.button !== undefined && e.button !== 0) return;
+                        handleKeyPress(key);
+                    });
+                }
+            });
+
+            // Softkey Esquerdo: Alterna Modo Multi-Tap / T9
+            document.getElementById("btnMode").addEventListener("pointerdown", function (e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                soundEngine.playBeep("MODE");
+                toggleT9Mode();
+            });
+
+            // Botão Central: Luz de Fundo do LCD
+            document.getElementById("btnBacklight").addEventListener("pointerdown", function (e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                toggleBacklight();
+            });
+
+            // Setas ▲ / ▼
+            document.getElementById("btnUp").addEventListener("pointerdown", function (e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                handleNav(-1);
+            });
+
+            document.getElementById("btnDown").addEventListener("pointerdown", function (e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                handleNav(1);
+            });
+
+            // Softkey Direito "C": Apagar (curto) / Limpar tudo (longo)
+            bindPressAndHold(
+                document.getElementById("btnClear"),
+                function () {
+                    handleBackspace();
+                },
+                function () {
+                    handleClearAll();
+                },
+                650
+            );
+
+            // Suporte ao teclado físico do computador
+            window.addEventListener("keydown", function (e) {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                const k = e.key;
+                if ((k >= "0" && k <= "9") || k === "*" || k === "#") {
+                    e.preventDefault();
+                    handleKeyPress(k);
+                } else if (k === " ") {
+                    e.preventDefault();
+                    handleKeyPress("0");
+                } else if (k === "Backspace" || k === "Delete") {
+                    e.preventDefault();
+                    handleBackspace();
+                } else if (k === "Enter") {
+                    e.preventDefault();
+                    commitMultiTap();
+                    commitT9();
+                    state.text += "\n";
+                    soundEngine.playBeep("0");
+                    updateScreen();
+                } else if (k === "ArrowUp") {
+                    e.preventDefault();
+                    handleNav(-1);
+                } else if (k === "ArrowDown") {
+                    e.preventDefault();
+                    handleNav(1);
+                }
+            });
+
+            // Renderização inicial
+            updateScreen();
+        })();
+    </script>
+</body>
+</html>
